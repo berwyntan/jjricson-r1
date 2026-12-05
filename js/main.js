@@ -1,4 +1,4 @@
-/* Mobile menu, gallery lightbox, and contact mailto fallback. */
+/* Mobile menu and gallery lightbox. */
 (function () {
   var body = document.body;
   var toggle = document.querySelector(".nav-toggle");
@@ -81,38 +81,4 @@
     if (lightbox && !lightbox.hidden && event.key === "ArrowRight") show(index + 1);
     if (lightbox && !lightbox.hidden && event.key === "ArrowLeft") show(index - 1);
   });
-
-  /* Contact form.
-     The Wix form posted to Wix's servers; the recipient address is not
-     published on the site. Set data-email on the form (or CONTACT_EMAIL
-     below) to turn the button into a mailto fallback. */
-  var CONTACT_EMAIL = "";
-  var form = document.querySelector(".contact-form");
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var email = form.getAttribute("data-email") || CONTACT_EMAIL;
-      var success = form.querySelector(".form-success");
-      var data = new FormData(form);
-      if (email) {
-        var subject = data.get("subject") || "Website enquiry";
-        var bodyText = [
-          "Name: " + (data.get("name") || ""),
-          "Email: " + (data.get("email") || ""),
-          "",
-          data.get("message") || ""
-        ].join("\n");
-        window.location.href =
-          "mailto:" + email +
-          "?subject=" + encodeURIComponent(subject) +
-          "&body=" + encodeURIComponent(bodyText);
-      }
-      if (success) {
-        success.hidden = false;
-        success.textContent = email
-          ? "Success! Message received."
-          : "This form is not connected yet. Add a recipient address in contact.html (data-email) to send it by email.";
-      }
-    });
-  }
 })();
